@@ -69,3 +69,34 @@ render=function(){
   }
 };
 render();
+
+// Group experience and licensed illustrative photography.
+const groupAreas=[
+[['التحليل والتخطيط المالي','Financial analysis and planning'],['دراسات الجدوى وتحليل الموازنات وتقييم الأداء المالي.','Feasibility studies, budget analysis and financial performance evaluation.']],
+[['الأنظمة المحاسبية','Accounting systems'],['تطوير الأنظمة المحاسبية ومراقبة التكاليف وإدارة السجلات.','Accounting system development, cost monitoring and records management.']],
+[['إعادة الهيكلة الإدارية والمالية','Financial and administrative restructuring'],['دراسة الهياكل وتحسين الكفاءة ووضع خطط الإصلاح.','Reviewing structures, improving efficiency and planning reforms.']]
+];
+function groupCards(){return '<div class="grid">'+groupAreas.map((a,i)=>'<article class="card"><div class="intro-label">0'+(i+1)+'</div><h3>'+tr(a[0])+'</h3><p>'+tr(a[1])+'</p></article>').join('')+'</div>'}
+function photoGallery(){
+ const photos=[['workshop.jpg','ورشة فحص أجهزة الحاسب','Computer equipment workshop','Bulat843','https://www.pexels.com/photo/technician-examining-computer-hardware-components-31725401/'],['team.jpg','فريق يعمل على أجهزة الحاسب','Team working on computers','fauxels','https://www.pexels.com/photo/people-working-in-front-of-the-computer-3184357/'],['presentation.jpg','جلسة عمل أمام شاشة عرض','Team session with a presentation screen','Product School','https://www.pexels.com/photo/people-gathered-inside-one-room-2678468/']];
+ return '<section class="section band"><div class="wrap"><div class="intro-label">'+t('بيئة العمل التقنية','Technology workspace')+'</div><h2>'+t('الورشة والفريق','Workshop and team')+'</h2><p class="muted">'+t('صور توضيحية لبيئات العمل التقنية.','Illustrative photos of technology workspaces.')+'</p><div class="grid photo-grid">'+photos.map(p=>'<figure class="card photo-card"><img loading="lazy" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption><strong>'+t(p[1],p[2])+'</strong><a href="'+p[4]+'" target="_blank" rel="noopener">'+p[3]+' · Pexels</a></figcaption></figure>').join('')+'</div></div></section>';
+}
+const previousRender=render;
+render=function(){
+ previousRender();
+ const root=location.hash.slice(1).split('/')[0]||'home';
+ const main=document.getElementById('main');
+ const note=t('مجالات خبرة منشورة لشركة اللمسات المالية. تفاصيل المشاريع وأسماء العملاء تحتاج اعتمادًا قبل عرضها كأعمال منفذة.','Published areas of experience at Financial Touches. Project details and client names require confirmation before being presented as completed work.');
+ const source='<p class="source-note"><a href="https://financialtouches.com/" target="_blank" rel="noopener">'+t('المصدر · شركة اللمسات المالية','Source · Financial Touches')+' ↗</a></p>';
+ if(root==='projects'){
+  const content=main.querySelector('.page > .wrap');
+  if(content){content.querySelectorAll('.empty').forEach(e=>e.remove());content.insertAdjacentHTML('beforeend','<h2>'+t('خبرات المجموعة','Group experience')+'</h2><p class="muted">'+note+'</p>'+groupCards()+source)}
+ }
+ if(root==='home'){
+  const empty=main.querySelector('.empty');
+  if(empty)empty.outerHTML='<p class="muted">'+note+'</p>'+groupCards()+source;
+  main.insertAdjacentHTML('beforeend',photoGallery());
+ }
+};
+render();
+
