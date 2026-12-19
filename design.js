@@ -51,7 +51,7 @@ home=function(){
   '<div class="cap-strip"><div class="wrap cap-inner">'+[[t('هندسة البرمجيات','Software engineering'),'01'],[t('الذكاء الاصطناعي والبيانات','AI & data'),'02'],[t('الحلول السحابية','Cloud solutions'),'03']].map((x,i)=>'<a class="cap-item" href="#service/'+[0,2,4][i]+'"><b>'+x[1]+'</b>'+x[0]+'</a>').join('')+'</div></div>'+
   '<section class="section"><div class="wrap">'+head(t('خدمات تصنع الفرق','Technology capabilities'),t('مجالات تقنية مترابطة لتطوير أعمالك.','Connected capabilities for your business.'),'services')+'<div class="grid">'+categories.slice(0,6).map(catCard).join('')+'</div></div></section>'+
   '<section class="section band"><div class="wrap">'+head(t('حلول لكل قطاع','Solutions by sector'),t('نبدأ بفهم احتياجات القطاع.','Starting with the needs of each sector.'),'sectors')+'<div class="chips">'+sectors.map((s,i)=>'<a class="chip" href="#sectors/'+i+'">'+tr(s)+'</a>').join('')+'</div></div></section>'+
-  '<section class="section"><div class="wrap">'+head(t('سابقة الأعمال','Selected work'),t('مشاريع تاكنار المعتمدة.','TAQNAR’s approved portfolio.'),'projects')+'<div class="empty">'+t('تظهر المشاريع هنا عند إضافة بيانات الأعمال الفعلية.','Projects will appear here when verified portfolio information is added.')+'</div></div></section>';
+  '<section class="section"><div class="wrap">'+head(t('سابقة الأعمال','Selected work'),t('مجالات خبرة منشورة للمجموعة.','Published areas of group experience.'),'projects')+'<div class="empty">'+t('تظهر المشاريع هنا عند إضافة بيانات الأعمال الفعلية.','Projects will appear here when verified portfolio information is added.')+'</div></div></section>';
 };
 const styledRender=render;
 render=function(){
