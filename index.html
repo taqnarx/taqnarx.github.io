@@ -96,8 +96,22 @@ render();
 @media(max-width:740px){.office-grid{grid-template-columns:1fr}}
 </style>
 <script>
+function taqnarOfficeMap(){
+ const lat=24.8246449,lon=46.6553806,z=15,n=2**z;
+ const x=(lon+180)/360*n*256;
+ const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n*256;
+ const tx=Math.floor(x/256),ty=Math.floor(y/256);
+ let tiles='';
+ for(let dy=-1;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
+  const left=(tx+dx)*256-x,top=(ty+dy)*256-y;
+  tiles+='<img class="taq-map-tile" alt="" loading="lazy" style="left:calc(50% + '+left+'px);top:calc(50% + '+top+'px)" src="https://basemaps.cartocdn.com/light_nolabels/'+z+'/'+(tx+dx)+'/'+(ty+dy)+'.png">';
+ }
+ return '<div class="taq-map" role="img" aria-label="TAQNAR · '+t('موقع تقريبي لمكتب الرياض','Approximate Riyadh office location')+'">'+tiles+
+ '<div class="taq-map-marker"><span class="taq-map-pin"><svg viewBox="0 0 24 32" width="28" height="38" aria-hidden="true"><path fill="#075cb9" stroke="#fff" stroke-width="2" d="M12 31C10 26 1 18 1 12a11 11 0 1 1 22 0c0 6-9 14-11 19Z"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg></span><strong>'+t('تاكنار · TAQNAR','TAQNAR')+'</strong></div>'+
+ '<div class="taq-map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div></div>';
+}
 function officeCards(){
- return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('طريق أنس بن مالك، حي الياسمين، الرياض، المملكة العربية السعودية','Anas bin Malik Road, Al Yasmin, Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a href="https://maps.google.com/maps?q=Anas+bin+Malik+Road+Al+Yasmin+Riyadh+Saudi+Arabia" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p><iframe class="company-map" title="TAQNAR Riyadh office location" loading="lazy" src="https://maps.google.com/maps?output=embed&q=Anas+bin+Malik+Road+Al+Yasmin+Riyadh+Saudi+Arabia&z=15"></iframe></article>'+
+ return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('طريق أنس بن مالك، حي الياسمين، الرياض، المملكة العربية السعودية','Anas bin Malik Road, Al Yasmin, Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a href="https://www.openstreetmap.org/?mlat=24.8246449&amp;mlon=46.6553806#map=15/24.8246449/46.6553806" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p>'+taqnarOfficeMap()+'</article>'+
  '<article class="card company-details"><h3>'+t('فرع عمّان','Amman branch')+'</h3><p>'+t('عمّان، المملكة الأردنية الهاشمية','Amman, Jordan')+'</p><a href="tel:+962772921328">00962772921328</a></article></div>';
 }
 const officeRender=render;
@@ -111,6 +125,15 @@ render=function(){
 render();
 </script>
 
+<style>
+.taq-map{position:relative;overflow:hidden;height:280px;border-radius:14px;background:#e8eef4;isolation:isolate;margin-top:12px;direction:ltr}
+.taq-map-tile{position:absolute;width:256px;height:256px;max-width:none!important;pointer-events:none}
+.taq-map-marker{position:absolute;left:50%;top:50%;transform:translate(-14px,-100%);display:flex;align-items:center;gap:5px;white-space:nowrap;z-index:2}
+.taq-map-pin{display:flex;filter:drop-shadow(0 2px 3px #26436166)}
+.taq-map-marker strong{background:#fff;border:1px solid #b9d1e9;border-radius:8px;padding:6px 10px;color:#123d69;box-shadow:0 2px 6px #173b6333;font-size:14px}
+.taq-map-credit{position:absolute;bottom:0;right:0;background:#ffffffeb;font:10px Arial,sans-serif;padding:3px 5px;z-index:3}
+.taq-map-credit a{color:#29445c!important;margin:0!important}
+</style>
 </body>
 </html>
 
