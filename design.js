@@ -77,7 +77,7 @@ function proposalCards(limit){
 }
 function photoGallery(){
  const photos=[['pexels-34817440.jpg','فريق في اجتماع عمل','Team at work','khezez','https://www.pexels.com/photo/professional-business-meeting-in-baghdad-office-34817440/'],['taqnar-meeting-v5.jpg','غرفة اجتماعات بشعار تاكنار','Meeting room with TAQNAR signage','khezez · modified','https://www.pexels.com/photo/professional-women-collaborating-in-modern-office-35730223/']];
- return '<section class="section band"><div class="wrap"><div class="intro-label">'+t('بيئة العمل التقنية','Technology workspace')+'</div><h2>'+t('الفريق وبيئة العمل','Team and workplace')+'</h2><p class="muted">'+t('صور توضيحية لبيئات العمل التقنية.','Illustrative photos of technology workspaces.')+'</p><div class="grid photo-grid">'+photos.map(p=>'<figure class="card photo-card"><img loading="lazy" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption><strong>'+t(p[1],p[2])+'</strong><a href="'+p[4]+'" target="_blank" rel="noopener">'+p[3]+' · Pexels</a></figcaption></figure>').join('')+'</div></div></section>';
+ return '<section class="section band"><div class="wrap"><div class="intro-label">'+t('بيئة العمل التقنية','Technology workspace')+'</div><h2>'+t('الفريق وبيئة العمل','Team and workplace')+'</h2><p class="muted">'+t('بيئة العمل التقنية.','Technology workspaces.')+'</p><div class="grid photo-grid">'+photos.map(p=>'<figure class="card photo-card"><img loading="lazy" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption><strong>'+t(p[1],p[2])+'</strong><a href="'+p[4]+'" target="_blank" rel="noopener">'+p[3]+' · Pexels</a></figcaption></figure>').join('')+'</div></div></section>';
 }
 const previousRender=render;
 render=function(){

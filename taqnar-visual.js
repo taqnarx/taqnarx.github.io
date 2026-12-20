@@ -11,7 +11,7 @@ function leadershipOpening(){
  '<div class="leadership-copy"><div class="leadership-eyebrow"><span></span>'+t('تاكنار · قيادة الشركة','TAQNAR · Leadership')+'</div>'+
  '<h1>'+tr(names.leadership)+'</h1>'+message+
  '<div class="leadership-actions"><a href="#home" class="btn primary">'+t('الدخول إلى الرئيسية','Enter the homepage')+'</a></div></div>'+
- '<figure class="leadership-image"><div class="leadership-image-inner"><img src="taqnar-team-regional.jpg" alt="'+t('اجتماع مهني في مكتب ببغداد، صورة توضيحية','Professional meeting in Baghdad, illustrative image')+'"></div>'+
+ '<figure class="leadership-image"><div class="leadership-image-inner"><img src="taqnar-team-regional.jpg" alt="'+t('اجتماع مهني','Professional meeting')+'"></div>'+
  '<figcaption><span class="image-line"></span>'+t('فريق العمل','Workplace team')+'</figcaption></figure>'+
  '</div></section>';
 }
