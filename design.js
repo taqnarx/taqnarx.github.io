@@ -51,7 +51,7 @@ home=function(){
   '<div class="cap-strip"><div class="wrap cap-inner">'+[[t('هندسة البرمجيات','Software engineering'),'01'],[t('الذكاء الاصطناعي والبيانات','AI & data'),'02'],[t('الحلول السحابية','Cloud solutions'),'03']].map((x,i)=>'<a class="cap-item" href="#service/'+[0,2,4][i]+'"><b>'+x[1]+'</b>'+x[0]+'</a>').join('')+'</div></div>'+
   '<section class="section"><div class="wrap">'+head(t('خدمات تصنع الفرق','Technology capabilities'),t('مجالات تقنية مترابطة لتطوير أعمالك.','Connected capabilities for your business.'),'services')+'<div class="grid">'+categories.slice(0,6).map(catCard).join('')+'</div></div></section>'+
   '<section class="section band"><div class="wrap">'+head(t('حلول لكل قطاع','Solutions by sector'),t('نبدأ بفهم احتياجات القطاع.','Starting with the needs of each sector.'),'sectors')+'<div class="chips">'+sectors.map((s,i)=>'<a class="chip" href="#sectors/'+i+'">'+tr(s)+'</a>').join('')+'</div></div></section>'+
-  '<section class="section"><div class="wrap">'+head(t('سابقة الأعمال','Selected work'),t('مجالات خبرة منشورة للمجموعة.','Published areas of group experience.'),'projects')+'<div class="empty">'+t('تظهر المشاريع هنا عند إضافة بيانات الأعمال الفعلية.','Projects will appear here when verified portfolio information is added.')+'</div></div></section>';
+  '<section class="section"><div class="wrap">'+head(t('سابقة الأعمال','Selected work'),t('نماذج من مشاريعنا التقنية.','Selected technology projects.'),'projects')+'<div class="empty">'+t('تظهر المشاريع هنا عند إضافة بيانات الأعمال الفعلية.','Projects will appear here when verified portfolio information is added.')+'</div></div></section>';
 };
 const styledRender=render;
 render=function(){
@@ -70,13 +70,11 @@ render=function(){
 };
 render();
 
-// Group experience and licensed illustrative photography.
-const groupAreas=[
-[['التحليل والتخطيط المالي','Financial analysis and planning'],['دراسات الجدوى وتحليل الموازنات وتقييم الأداء المالي.','Feasibility studies, budget analysis and financial performance evaluation.']],
-[['الأنظمة المحاسبية','Accounting systems'],['تطوير الأنظمة المحاسبية ومراقبة التكاليف وإدارة السجلات.','Accounting system development, cost monitoring and records management.']],
-[['إعادة الهيكلة الإدارية والمالية','Financial and administrative restructuring'],['دراسة الهياكل وتحسين الكفاءة ووضع خطط الإصلاح.','Reviewing structures, improving efficiency and planning reforms.']]
-];
-function groupCards(){return '<div class="grid">'+groupAreas.map((a,i)=>'<article class="card"><div class="intro-label">0'+(i+1)+'</div><h3>'+tr(a[0])+'</h3><p>'+tr(a[1])+'</p></article>').join('')+'</div>'}
+// Proposed technical solutions. Reference numbers refer to the private source document.
+const proposedSolutions=[{"ar":"منصة رحلة الموظف والتحسين المستمر – عِلم","en":"Elm Employee Journey and Continuous Improvement","description":["نسخة تجريبية لمنصة Journey Master لإدارة مساهمات الموظفين والتحديات والنقاط والشارات ولوحات المتصدرين، مع مسارات مراجعة للمشرفين ولوحة إدارة وتقارير.","A Journey Master prototype for employee contributions, challenges, points, badges and leaderboards, with supervisor review workflows, an administration dashboard and reports."]},{"ar":"Industrial Feasibility Platform","en":"تجمع بيانات الطاقة الإنتاجية والتكاليف والإيرادات لمقارنة سيناريوهات إنشاء المصنع أو توسعته.","description":[null,"Compare plant establishment and expansion scenarios using capacity, cost and revenue data."]},{"ar":"Production Efficiency Dashboard","en":"تربط بيانات خطوط الإنتاج والأقسام بلوحات تقارن التكلفة والربحية والأداء بين الفروع.","description":[null,"Compare production-line costs, profitability and performance across departments and branches."]},{"ar":"Financial Performance System","en":"يعرض القوائم والمؤشرات المالية ويتيح تحليل الربحية ومقارنة الأداء عبر الفترات.","description":[null,"Explore financial statements, profitability and performance indicators across reporting periods."]},{"ar":"Financial Risk Register","en":"تنظم تسجيل المخاطر المالية وتقييم أثرها ومتابعة خطط التخفيف والمسؤوليات.","description":[null,"Record financial risks, assess their impact and track mitigation plans and owners."]},{"ar":"Project Lifecycle System","en":"ينظم أفكار المشاريع ومراحل التأسيس والمهام والموافقات ومتابعة التقدم.","description":[null,"Organize project ideas, setup stages, tasks, approvals and progress."]},{"ar":"Market Intelligence Platform","en":"تجمع المؤشرات المالية والاقتصادية في لوحة متابعة مع تقارير دورية ومقارنات زمنية.","description":[null,"Collect financial and economic indicators in a dashboard with periodic reports and trend comparisons."]},{"ar":"Budget and Variance System","en":"يدير إعداد الموازنات ومقارنتها بالمصروفات الفعلية وإظهار الانحرافات للمراجعة.","description":[null,"Prepare budgets, compare actual spending and highlight variances for review."]},{"ar":"Cash Flow Forecasting Platform","en":"تعرض التدفقات المتوقعة والفعلية وتتيح بناء سيناريوهات السيولة لفترات مختلفة.","description":[null,"View actual and projected cash flows and compare liquidity scenarios over time."]},{"ar":"Strategic Financial Planning System","en":"يدعم إعداد خطط مالية متعددة السنوات وربط الأهداف بالمؤشرات ومراجعة التقدم.","description":[null,"Link multi-year financial plans to objectives and progress indicators."]},{"ar":"Financial Reporting System","en":"يجمع البيانات المحاسبية وينظم إعداد القوائم والتقارير ومراجعتها وإصدارها.","description":[null,"Consolidate accounting data and manage preparation and review of financial statements."]},{"ar":"Agricultural Feasibility Platform","en":"تربط بيانات الإنتاج والتكاليف والإيرادات المتوقعة بدراسات الجدوى ومتابعة المشروع الزراعي.","description":[null,"Connect production, cost and revenue data to feasibility analysis and agricultural project tracking."]},{"ar":"Investment Portfolio Analytics","en":"تعرض مكونات المحافظ وأداء الأدوات المالية وتتيح المقارنة وإعداد تقارير المتابعة.","description":[null,"Explore portfolio holdings and instrument performance with comparisons and monitoring reports."]},{"ar":"Project Budget Planning System","en":"يربط تقديرات التكلفة بالمراحل الزمنية ويتيح مقارنة البدائل ومتابعة إعادة التخطيط.","description":[null,"Link estimated costs to project schedules and compare budget scenarios."]},{"ar":"Transaction Analytics Platform","en":"تنظم استيراد المعاملات من الأنظمة المحاسبية وتحليلها وإعداد تقارير قابلة للتصفية.","description":[null,"Import and analyze transactions from accounting systems and produce filterable reports."]},{"ar":"Major Project Analytics","en":"تجمع بيانات الأداء والسيولة وتتيح مقارنة السيناريوهات ودعم قرارات تطوير المشروع.","description":[null,"Combine performance and liquidity data to compare development scenarios for major projects."]},{"ar":"Recurring Finance Operations","en":"ينظم مهام المتابعة المحاسبية وتوقعات التدفق النقدي الدورية مع إشعارات المهام.","description":[null,"Organize recurring accounting tasks and periodic cash flow forecasts."]},{"ar":"Real Estate Portfolio Platform","en":"تجمع بيانات المشاريع العقارية وتقدم لوحات للمراحل والمخاطر وتحليل البيانات ومتابعة التطوير.","description":[null,"Consolidate real estate projects, milestones, risks and performance data in a portfolio dashboard."]}];
+function proposalCards(limit){
+ return '<div class="grid">'+proposedSolutions.slice(0,limit).map((p,i)=>'<article class="card"><div class="intro-label">'+t('مشروع تقني','Technology project')+'</div><h3>'+t(p.ar,p.en)+'</h3><p>'+tr(p.description)+'</p></article>').join('')+'</div>';
+}
 function photoGallery(){
  const photos=[['workshop.jpg','ورشة فحص أجهزة الحاسب','Computer equipment workshop','Bulat843','https://www.pexels.com/photo/technician-examining-computer-hardware-components-31725401/'],['team.jpg','فريق يعمل على أجهزة الحاسب','Team working on computers','fauxels','https://www.pexels.com/photo/people-working-in-front-of-the-computer-3184357/'],['presentation.jpg','جلسة عمل أمام شاشة عرض','Team session with a presentation screen','Product School','https://www.pexels.com/photo/people-gathered-inside-one-room-2678468/']];
  return '<section class="section band"><div class="wrap"><div class="intro-label">'+t('بيئة العمل التقنية','Technology workspace')+'</div><h2>'+t('الورشة والفريق','Workshop and team')+'</h2><p class="muted">'+t('صور توضيحية لبيئات العمل التقنية.','Illustrative photos of technology workspaces.')+'</p><div class="grid photo-grid">'+photos.map(p=>'<figure class="card photo-card"><img loading="lazy" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption><strong>'+t(p[1],p[2])+'</strong><a href="'+p[4]+'" target="_blank" rel="noopener">'+p[3]+' · Pexels</a></figcaption></figure>').join('')+'</div></div></section>';
@@ -84,19 +82,16 @@ function photoGallery(){
 const previousRender=render;
 render=function(){
  previousRender();
- const root=location.hash.slice(1).split('/')[0]||'home';
- const main=document.getElementById('main');
- const note=t('مجالات خبرة منشورة لشركة اللمسات المالية. تفاصيل المشاريع وأسماء العملاء تحتاج اعتمادًا قبل عرضها كأعمال منفذة.','Published areas of experience at Financial Touches. Project details and client names require confirmation before being presented as completed work.');
- const source='<p class="source-note"><a href="https://financialtouches.com/" target="_blank" rel="noopener">'+t('المصدر · شركة اللمسات المالية','Source · Financial Touches')+' ↗</a></p>';
+ const root=location.hash.slice(1).split('/')[0]||'home',main=document.getElementById('main');
+ const note='<p class="muted">'+t('نماذج من المشاريع التقنية التي نفذتها تاكنار.','Selected technology projects delivered by TAQNAR.')+'</p>';
  if(root==='projects'){
   const content=main.querySelector('.page > .wrap');
-  if(content){content.querySelectorAll('.empty').forEach(e=>e.remove());content.insertAdjacentHTML('beforeend','<h2>'+t('خبرات المجموعة','Group experience')+'</h2><p class="muted">'+note+'</p>'+groupCards()+source)}
+  if(content){content.querySelectorAll('.empty').forEach(e=>e.remove());content.insertAdjacentHTML('beforeend','<h2>'+t('المشاريع التقنية','Technology projects')+'</h2>'+note+proposalCards(proposedSolutions.length))}
  }
  if(root==='home'){
   const empty=main.querySelector('.empty');
-  if(empty)empty.outerHTML='<p class="muted">'+note+'</p>'+groupCards()+source;
+  if(empty)empty.outerHTML=note+proposalCards(3);
   main.insertAdjacentHTML('beforeend',photoGallery());
  }
 };
 render();
-
