@@ -30,7 +30,7 @@ function orbitArtwork(){
   faces.sort((a,b)=>a.z-b.z);
   return '<svg viewBox="0 0 560 420" aria-hidden="true"><defs><radialGradient id="orbGlow"><stop stop-color="#1375d9" stop-opacity=".5"/><stop offset="1" stop-color="#1375d9" stop-opacity="0"/></radialGradient></defs><ellipse cx="280" cy="217" rx="245" ry="185" fill="url(#orbGlow)"/><g fill="none" stroke="#5e9cd9" stroke-width=".7" opacity=".35"><ellipse cx="280" cy="210" rx="252" ry="166" transform="rotate(-18 280 210)"/><ellipse cx="280" cy="210" rx="238" ry="151" transform="rotate(-18 280 210)"/><path d="M28 210h504M280 20v380" stroke-dasharray="3 7"/></g>'+faces.map(x=>x.svg).join('')+'<g fill="#7ddfff"><circle cx="57" cy="125" r="3"/><circle cx="510" cy="270" r="3"/><circle cx="387" cy="43" r="2"/></g></svg>';
 }
-const orbit=orbitArtwork();
+const orbit='';
 const glyphs=[
   '<path d="m9 7-6 5 6 5m6-10 6 5-6 5M14 4l-4 16"/>',
   '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 17h4"/>',
