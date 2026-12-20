@@ -66,3 +66,10 @@ html[lang=en] body{font-family:"Segoe UI",Arial,sans-serif}
 @media(max-width:640px){.photo-card img{height:200px}}
 
 .tech-stack{margin-top:14px;padding:10px 12px;border-radius:10px;background:#edf5ff;color:#174b81;font-size:.9rem;font-weight:600;line-height:1.8}.project-client{color:#245f96;font-weight:700;font-size:.92rem;margin:8px 0!important}
+
+.executive-message{margin:32px 0;padding:clamp(24px,4vw,48px);border:1px solid #cbdced;border-radius:24px;background:linear-gradient(125deg,#edf6ff,#fff 65%);box-shadow:0 10px 30px #173b6310}
+.executive-label{color:#1767ac;font-weight:700;font-size:.9rem}
+.executive-message h2{color:#102d50;margin:.4em 0}
+.executive-message p{line-height:1.9;color:#344b63;max-width:85ch}
+.executive-sign{border-inline-start:3px solid #2274b8;padding-inline-start:16px;display:flex;flex-direction:column;gap:5px;margin-top:24px;color:#153758}
+.executive-sign span{color:#486078}
