@@ -57,9 +57,9 @@ else html='<h1>'+t('الصفحة غير متاحة','Page unavailable')+'</h1>'+
 document.getElementById('main').innerHTML='<section class="page"><div class="wrap"><div class="crumb">'+link('home')+' / '+(root==='service'?tr(names.services):tr(names[root]||names.home))+'</div>'+html+'</div></section>'}
 document.getElementById('lang').onclick=()=>{lang=1-lang;render()};document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');window.addEventListener('hashchange',()=>{document.getElementById('nav').classList.remove('open');render();window.scrollTo(0,0)});render();
 </script>
-<script src="pages.js"></script>
-<link rel="stylesheet" href="design.css">
-<script src="design.js?v=meeting4"></script>
+<script src="pages.js?v=portfolio7"></script>
+<link rel="stylesheet" href="design.css?v=portfolio7">
+<script src="design.js?v=portfolio7"></script>
 
 <style>
 .company-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin:24px 0}
