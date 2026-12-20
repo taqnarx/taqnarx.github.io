@@ -47,7 +47,7 @@ catCard=function(c,i){
   return '<article class="card service-card"><div class="icon">'+glyph(i)+'</div><h3>'+tr(c[0])+'</h3><p>'+tr(c[1])+'</p><a class="more" href="#service/'+i+'">'+t('استعرض المجال','Explore field')+'</a></article>';
 };
 home=function(){
-  return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="hero-kicker"><i></i>'+t('تاكنار · حلول تقنية متكاملة','TAQNAR · Technology Solutions')+'</div><h1>'+t('نحوّل الأفكار إلى <em>حلول رقمية</em>','Turning ideas into <em>digital solutions</em>')+'</h1><p>'+t('نصمم ونطور البرمجيات والمنصات الذكية، ونرافق أعمالك من الفكرة إلى التشغيل.','We design and build software and intelligent platforms, supporting your business from concept to operation.')+'</p><div class="hero-actions">'+link('request','btn primary')+link('services','btn ghost')+'</div></div><div class="hero-visual">'+orbit+'<span class="visual-caption">TAQNAR / DIGITAL FORM</span></div></div></section>'+
+  return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="hero-kicker"><i></i>'+t('شركة تاكنار للحلول التقنية','TAQNAR Technology Solutions')+'</div><h1>'+t('نحوّل الأفكار إلى <em>حلول رقمية</em>','Turning ideas into <em>digital solutions</em>')+'</h1><p>'+t('نصمم ونطور البرمجيات والمنصات الذكية، ونرافق أعمالك من الفكرة إلى التشغيل.','We design and build software and intelligent platforms, supporting your business from concept to operation.')+'</p><div class="hero-actions">'+link('request','btn primary')+link('services','btn ghost')+'</div></div><div class="hero-visual">'+orbit+'<span class="visual-caption">TAQNAR / DIGITAL FORM</span></div></div></section>'+
   '<div class="cap-strip"><div class="wrap cap-inner">'+[[t('هندسة البرمجيات','Software engineering'),'01'],[t('الذكاء الاصطناعي والبيانات','AI & data'),'02'],[t('الحلول السحابية','Cloud solutions'),'03']].map((x,i)=>'<a class="cap-item" href="#service/'+[0,2,4][i]+'"><b>'+x[1]+'</b>'+x[0]+'</a>').join('')+'</div></div>'+
   '<section class="section"><div class="wrap">'+head(t('خدمات تصنع الفرق','Technology capabilities'),t('مجالات تقنية مترابطة لتطوير أعمالك.','Connected capabilities for your business.'),'services')+'<div class="grid">'+categories.slice(0,6).map(catCard).join('')+'</div></div></section>'+
   '<section class="section band"><div class="wrap">'+head(t('حلول لكل قطاع','Solutions by sector'),t('نبدأ بفهم احتياجات القطاع.','Starting with the needs of each sector.'),'sectors')+'<div class="chips">'+sectors.map((s,i)=>'<a class="chip" href="#sectors/'+i+'">'+tr(s)+'</a>').join('')+'</div></div></section>'+
@@ -64,7 +64,7 @@ render=function(){
     heading.parentNode.insertBefore(intro,heading);
     const label=document.createElement('div');
     label.className='intro-label';
-    label.textContent=t('تاكنار · الحلول التقنية','TAQNAR · TECHNOLOGY SOLUTIONS');
+    label.textContent=t('شركة تاكنار للحلول التقنية','TAQNAR Technology Solutions');
     intro.append(label,heading);
   }
 };
