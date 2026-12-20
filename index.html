@@ -97,7 +97,7 @@ render();
 </style>
 <script>
 function taqnarOfficeMap(){
- const lat=24.8246449,lon=46.6553806,z=14,n=2**z;
+ const lat=24.8181832,lon=46.6415486,z=16,n=2**z;
  const x=(lon+180)/360*n*256;
  const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n*256;
  const tx=Math.floor(x/256),ty=Math.floor(y/256);
@@ -111,7 +111,7 @@ function taqnarOfficeMap(){
  '<div class="taq-map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div></div>';
 }
 function officeCards(){
- return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('طريق أنس بن مالك، حي الياسمين، الرياض، المملكة العربية السعودية','Anas bin Malik Road, Al Yasmin, Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a href="https://www.openstreetmap.org/?mlat=24.8246449&amp;mlon=46.6553806#map=15/24.8246449/46.6553806" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p>'+taqnarOfficeMap()+'</article>'+
+ return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('طريق أنس بن مالك، حي الياسمين، الرياض، المملكة العربية السعودية','Anas bin Malik Road, Al Yasmin, Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a href="https://www.openstreetmap.org/?mlat=24.8181832&amp;mlon=46.6415486#map=16/24.8181832/46.6415486" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p>'+taqnarOfficeMap()+'</article>'+
  '<article class="card company-details"><h3>'+t('فرع عمّان','Amman branch')+'</h3><p>'+t('عمّان، المملكة الأردنية الهاشمية','Amman, Jordan')+'</p><a href="tel:+962772921328">00962772921328</a></article></div>';
 }
 const officeRender=render;
