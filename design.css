@@ -73,3 +73,4 @@ html[lang=en] body{font-family:"Segoe UI",Arial,sans-serif}
 .executive-message p{line-height:1.9;color:#344b63;max-width:85ch}
 .executive-sign{border-inline-start:3px solid #2274b8;padding-inline-start:16px;display:flex;flex-direction:column;gap:5px;margin-top:24px;color:#153758}
 .executive-sign span{color:#486078}
+.photo-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
