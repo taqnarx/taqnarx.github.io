@@ -35,3 +35,24 @@ render=function(){
 };
 if(!location.hash) history.replaceState(null,'','#leadership');
 render();
+
+// TAQNAR request and inquiry email drafts.
+const taqnarRequestMailbox='taqnar.tech@proton.me';
+formPage=function(project){
+ const fields=project?[
+ ['name','الاسم الكامل','Full name','text',true],['company','اسم الشركة أو الجهة','Company or organization','text',true],['email','البريد الإلكتروني','Email','email',true],['phone','رقم الهاتف','Phone','tel',true],['country','الدولة','Country','text',false],['type','نوع المشروع','Project type','text',true],['field','المجال التقني','Technical field','text',false],['budget','الميزانية التقديرية','Estimated budget','text',false],['timeline','المدة المتوقعة','Expected timeline','text',false]
+ ]:[['name','الاسم','Name','text',true],['email','البريد الإلكتروني','Email','email',true],['subject','الموضوع','Subject','text',true]];
+ return '<h1>'+tr(names[project?'request':'contact'])+'</h1><div class="card"><p class="notice">'+t('يفتح الزر مسودة في تطبيق بريدك. أرفق المستندات فيها ثم أرسلها إلى تاكنار.','The button opens an email draft. Attach documents there, then send it to TAQNAR.')+'</p><p><a href="mailto:'+taqnarRequestMailbox+'">'+taqnarRequestMailbox+'</a></p><form class="form" data-taqnar-request="'+(project?'project':'contact')+'">'+fields.map(f=>'<label class="field">'+t(f[1],f[2])+'<input name="'+f[0]+'" type="'+f[3]+'"'+(f[4]?' required':'')+'></label>').join('')+'<label class="field wide">'+t('الوصف','Description')+'<textarea name="description" rows="4" required></textarea></label>'+(project?'<label class="wide"><input name="consent" type="checkbox" required> '+t('أوافق على مشاركة بيانات الطلب مع تاكنار للتواصل بشأنه','I agree to share these request details with TAQNAR for follow-up')+'</label>':'')+'<button class="btn primary" type="submit">'+t('فتح رسالة البريد','Open email draft')+'</button></form></div>';
+};
+document.addEventListener('submit',function(event){
+ const form=event.target;
+ if(!(form instanceof HTMLFormElement)||!form.dataset.taqnarRequest)return;
+ event.preventDefault(); if(!form.reportValidity())return;
+ const body=Array.from(form.querySelectorAll('.field')).map(function(label){
+  const input=label.querySelector('input, textarea');
+  return input&&input.value.trim()?label.firstChild.textContent.trim()+': '+input.value.trim():'';
+ }).filter(Boolean).join(String.fromCharCode(10));
+ const subject=form.dataset.taqnarRequest==='project'?t('طلب مشروع جديد','New project request'):t('استفسار عام','General inquiry');
+ window.location.href='mailto:'+taqnarRequestMailbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+render();
