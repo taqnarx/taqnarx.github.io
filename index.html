@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+(function () {
+  var routes = {about:'/about', leadership:'/leadership', services:'/services', sectors:'/sectors', industries:'/sectors', projects:'/projects', tech:'/technology', technology:'/technology', request:'/request', contact:'/contact', login:'/workspace'};
+  var key = location.hash.slice(1).split(/[/?]/)[0] || '';
+  var lang = 'ar';
+  try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch (_) {}
+  location.replace('https://taqnar-technology.activestork512.chatgpt.site/' + lang + (Object.prototype.hasOwnProperty.call(routes, key) ? routes[key] : ''));
+})();
+</script>
+
 <meta name="google-site-verification" content="5ce502tZSY24Bu1hDsUinLW2u6o4mO8YKe0dRCClM6c">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
