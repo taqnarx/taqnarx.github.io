@@ -56,3 +56,39 @@ document.addEventListener('submit',function(event){
  window.location.href='mailto:'+taqnarRequestMailbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 render();
+
+// Direct delivery through FormSubmit; the existing mailbox is used as recipient.
+const taqnarSubmission = new URLSearchParams(location.search).get('sent');
+if(taqnarSubmission){
+ const cleanUrl=new URL(location.href); cleanUrl.searchParams.delete('sent'); history.replaceState(null,'',cleanUrl);
+}
+formPage=function(project){
+ const kind=project?'project':'contact', route=project?'request':'contact';
+ const fields=project?[
+ ['name','الاسم الكامل','Full name','text',true],['company','اسم الشركة أو الجهة','Company or organization','text',true],
+ ['email','البريد الإلكتروني','Email','email',true],['phone','رقم الهاتف','Phone','tel',true],
+ ['country','الدولة','Country','text',false],['type','نوع المشروع','Project type','text',true],
+ ['field','المجال التقني','Technical field','text',false],['budget','الميزانية التقديرية','Estimated budget','text',false],
+ ['timeline','المدة المتوقعة','Expected timeline','text',false]
+ ]:[['name','الاسم','Name','text',true],['email','البريد الإلكتروني','Email','email',true],['subject','الموضوع','Subject','text',true]];
+ const next='https://taqnarx.github.io/?sent='+kind+'#'+route;
+ return '<h1>'+tr(names[route])+'</h1><div class="card">'+
+ (taqnarSubmission===kind?'<p class="notice" role="status">'+t('شكرًا لك، تم إرسال طلبك إلى تاكنار.','Thank you. Your request has been sent to TAQNAR.')+'</p>':'')+
+ '<p class="notice">'+t('يُرسل النموذج مباشرة إلى بريد تاكنار عبر خدمة FormSubmit.','This form sends directly to TAQNAR through FormSubmit.')+'</p>'+
+ '<form class="form" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/'+taqnarRequestMailbox+'" data-direct-request>'+
+ '<input type="hidden" name="_subject" value="'+(project?t('طلب مشروع جديد','New project request'):t('استفسار عام','General inquiry'))+'">'+
+ '<input type="hidden" name="_next" value="'+next+'"><input type="hidden" name="_template" value="table">'+
+ fields.map(f=>'<label class="field">'+t(f[1],f[2])+'<input name="'+f[0]+'" type="'+f[3]+'" maxlength="250"'+(f[4]?' required':'')+'></label>').join('')+
+ '<label class="field wide">'+t('الوصف','Description')+'<textarea name="description" rows="5" maxlength="10000" required></textarea></label>'+
+ (project?'<label class="field wide">'+t('مرفق اختياري، حتى 10 ميجابايت','Optional attachment, up to 10 MB')+'<input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"></label>':'')+
+ '<label class="wide"><input name="consent" type="checkbox" value="yes" required> '+t('أوافق على إرسال بياناتي إلى تاكنار عبر خدمة FormSubmit للتواصل بشأن الطلب.','I agree to send my details to TAQNAR through FormSubmit for follow-up.')+'</label>'+
+ '<p class="wide" data-file-error role="alert" hidden></p><button class="btn primary" type="submit">'+t('إرسال الطلب','Send request')+'</button></form></div>';
+};
+document.addEventListener('submit',function(event){
+ const form=event.target;
+ if(!(form instanceof HTMLFormElement)||!form.hasAttribute('data-direct-request'))return;
+ const file=form.querySelector('input[type="file"]')?.files[0], error=form.querySelector('[data-file-error]');
+ if(file&&file.size>10*1024*1024){event.preventDefault();error.textContent=t('حجم المرفق يتجاوز 10 ميجابايت.','The attachment exceeds 10 MB.');error.hidden=false;}
+ else{error.hidden=true;}
+});
+render();
