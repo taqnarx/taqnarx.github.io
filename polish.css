@@ -1,0 +1,39 @@
+/* TAQNAR finishing layer: typography, navigation and editorial cards. */
+.header .nav{min-height:76px;gap:clamp(10px,1.2vw,20px)}
+.header .original-brand{width:150px;height:68px}
+.header .links{font-size:clamp(14px,1.02vw,16px);gap:clamp(10px,1.05vw,18px)}
+.header .links a{padding-block:10px}
+.hero .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;min-height:clamp(380px,36vw,490px);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,3.3vw,52px)}
+.hero-copy{min-width:0;max-width:660px}
+html[lang=en] .hero h1{font-size:clamp(34px,3.45vw,55px);line-height:1.12;letter-spacing:-.035em;max-width:17ch;margin:16px 0 14px;text-wrap:balance}
+html[lang=ar] .hero h1{font-size:clamp(36px,4.1vw,64px);line-height:1.3;margin:15px 0 12px}
+.hero .hero-copy p{font-size:clamp(16px,1.35vw,20px);line-height:1.65;margin-bottom:20px;max-width:56ch}
+.hero .visual-photo{padding:10px 10px 18px}
+.hero .visual-photo-frame{aspect-ratio:1.5}
+.hero-actions .btn{min-height:44px}
+.service-card,.sector-card,.value-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.service-card .icon,.sector-card .icon,.value-card .icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#e5f1fa;color:#0865ad;margin-bottom:3px}
+.polish-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.service-card .more,.sector-card .more{margin-top:auto;padding-top:12px}
+.service-card:focus-within,.sector-card:focus-within{outline:2px solid #147ac1;outline-offset:3px}
+.service-card:before,.sector-card:before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:48px;height:3px;background:linear-gradient(90deg,#0865bd,#47b9c6);border-radius:0 0 4px 4px}
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sector-card .icon{background:#e4f3f3;color:#117d80}
+.sector-card p,.value-card p{margin-bottom:8px}
+.why-section{background:linear-gradient(135deg,#f2f8fc,#fff);border-block:1px solid #d6e5ef}
+.why-section .section-head{max-width:850px}
+.value-card{background:#fff}
+.tech-editorial{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.tech-editorial figure{margin:0;overflow:hidden;border-radius:18px;border:1px solid #d5e3ed;background:white}
+.tech-editorial img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
+.tech-editorial figcaption{padding:13px 18px;color:#24435c;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tech-editorial figcaption a{font-size:12px;color:#42617a;text-decoration:underline;font-weight:500}
+.page .grid>.card{height:100%}
+.page .grid{align-items:stretch}
+.footer .brand{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.footer .wrap,.footlinks{min-width:0}
+@media(min-width:1251px){.header .links{display:flex;position:static;padding:0;box-shadow:none;border:0}}
+@media(max-width:1250px){.header .links{top:76px}.header .original-brand{width:145px}}
+@media(max-width:850px){.hero .hero-inner{grid-template-columns:1fr;min-height:0;gap:22px}.hero-copy{max-width:700px}.sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-editorial{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.header .nav{min-height:66px}.header .links{top:66px}.header .original-brand{width:112px;height:58px}.hero .hero-inner{padding-block:24px 14px}.hero .visual-photo{padding:5px 5px 14px}html[lang=en] .hero h1{font-size:clamp(30px,8.2vw,42px);max-width:18ch}html[lang=ar] .hero h1{font-size:clamp(30px,8.5vw,45px)}.sector-grid,.tech-editorial{grid-template-columns:1fr}.hero-actions{gap:8px}.hero-actions .btn{font-size:14px;padding:10px 14px}.tech-editorial img{aspect-ratio:1.8}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none!important;transform:none!important}}

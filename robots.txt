@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taqnarx.github.io/sitemap.xml

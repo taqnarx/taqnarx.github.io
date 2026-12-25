@@ -71,7 +71,7 @@ formPage=function(project){
  ['field','المجال التقني','Technical field','text',false],['budget','الميزانية التقديرية','Estimated budget','text',false],
  ['timeline','المدة المتوقعة','Expected timeline','text',false]
  ]:[['name','الاسم','Name','text',true],['email','البريد الإلكتروني','Email','email',true],['subject','الموضوع','Subject','text',true]];
- const next='https://taqnarx.github.io/?sent='+kind+'#'+route;
+ const next='https://taqnarx.github.io/?v=polish1&sent='+kind+'#'+route;
  return '<h1>'+tr(names[route])+'</h1><div class="card">'+
  (taqnarSubmission===kind?'<p class="notice" role="status">'+t('شكرًا لك، تم إرسال طلبك إلى تاكنار.','Thank you. Your request has been sent to TAQNAR.')+'</p>':'')+
  '<p class="notice">'+t('يُرسل النموذج مباشرة إلى بريد تاكنار عبر خدمة FormSubmit.','This form sends directly to TAQNAR through FormSubmit.')+'</p>'+
