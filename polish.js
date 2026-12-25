@@ -73,6 +73,17 @@
     const root=(location.hash.slice(1).split('/')[0]||'leadership');
     const main=document.getElementById('main');
     metadata(root);
+    if(root==='contact'){
+      [...main.querySelectorAll('h1')].slice(1).forEach(h=>{
+        const sub=document.createElement('h2');
+        sub.textContent=t('أرسل استفسارًا','Send an inquiry');
+        h.replaceWith(sub);
+      });
+    }
+    if(root==='login'){
+      const notice=main.querySelector('.notice');
+      if(notice) notice.textContent=t('بوابة الدخول غير مفعّلة حاليًا. للتواصل بشأن حسابك، استخدم صفحة تواصل معنا.','Sign-in is currently unavailable. Please contact TAQNAR for account assistance.');
+    }
     if(root==='home'){
       const chips=main.querySelector('.section.band .chips');
       if(chips) chips.outerHTML=sectorCards();
