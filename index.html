@@ -246,7 +246,8 @@ render();
     lines.unshift(t('طلب إلى تاكنار · ','TAQNAR request · ')+(office==='amman'?t('عمّان','Amman'):t('الرياض','Riyadh')));
     direct.href='mailto:'+inboxes[office]+'?subject='+encodeURIComponent(t('طلب إلى تاكنار','TAQNAR inquiry'))+'&body='+encodeURIComponent(lines.join('\n'));
    });
-   direct.href='mailto:'+inboxes.riyadh;box.append(direct,note);form.append(box);
+   const syncOffice=()=>{const office=new FormData(form).get('office')==='amman'?'amman':'riyadh';direct.href='mailto:'+inboxes[office]};
+   form.addEventListener('change',syncOffice);syncOffice();box.append(direct,note);form.append(box);
   });
  }
  render=function(){priorRender();addRecovery()};
