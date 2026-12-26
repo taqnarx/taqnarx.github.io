@@ -78,6 +78,7 @@ formPage=function(project){
  '<form class="form" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/'+taqnarRequestMailbox+'" data-direct-request>'+
  '<input type="hidden" name="_subject" value="'+(project?t('طلب مشروع جديد','New project request'):t('استفسار عام','General inquiry'))+'">'+
  '<input type="hidden" name="_next" value="'+next+'"><input type="hidden" name="_template" value="table">'+
+ '<label class="field wide">'+t('جهة الاستقبال','Receiving office')+'<select name="office" required><option value="riyadh">'+t('مكتب الرياض','Riyadh office')+'</option><option value="amman">'+t('فرع عمّان','Amman branch')+'</option></select></label>'+
  fields.map(f=>'<label class="field">'+t(f[1],f[2])+'<input name="'+f[0]+'" type="'+f[3]+'" maxlength="250"'+(f[4]?' required':'')+'></label>').join('')+
  '<label class="field wide">'+t('الوصف','Description')+'<textarea name="description" rows="5" maxlength="10000" required></textarea></label>'+
  (project?'<label class="field wide">'+t('مرفق اختياري، حتى 10 ميجابايت','Optional attachment, up to 10 MB')+'<input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"></label>':'')+
@@ -87,6 +88,8 @@ formPage=function(project){
 document.addEventListener('submit',function(event){
  const form=event.target;
  if(!(form instanceof HTMLFormElement)||!form.hasAttribute('data-direct-request'))return;
+ const office=form.elements.namedItem('office')?.value;
+ form.action='https://formsubmit.co/'+(office==='amman'?'taqnar.tech+jo@proton.me':taqnarRequestMailbox);
  const file=form.querySelector('input[type="file"]')?.files[0], error=form.querySelector('[data-file-error]');
  if(file&&file.size>10*1024*1024){event.preventDefault();error.textContent=t('حجم المرفق يتجاوز 10 ميجابايت.','The attachment exceeds 10 MB.');error.hidden=false;}
  else{error.hidden=true;}
