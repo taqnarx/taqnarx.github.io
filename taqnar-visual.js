@@ -6,13 +6,13 @@ home=function(){
  return baseVisualHome().replace(/<div class="hero-visual">[\s\S]*?<\/div>/,photo);
 };
 function leadershipOpening(){
- const message=executiveMessage();
+ const message=executiveMessage().replace(new RegExp('<div class="executive-sign">[^]*?</div>'),'<div class="executive-sign"><strong>'+t('المدير التنفيذي','Chief Executive Officer')+'</strong><span>'+t('الدكتور المستشار / عاطف بن خميس السرحاني','Dr. Atef bin Khamis Al Sarhani')+'</span></div>');
  return '<section class="leadership-page"><div class="wrap leadership-grid">'+
  '<div class="leadership-copy"><div class="leadership-eyebrow"><span></span>'+t('تاكنار · قيادة الشركة','TAQNAR · Leadership')+'</div>'+
  '<h1>'+tr(names.leadership)+'</h1>'+message+
  '<div class="leadership-actions"><a href="#home" class="btn primary">'+t('الدخول إلى الرئيسية','Enter the homepage')+'</a></div></div>'+
  '<figure class="leadership-image"><div class="leadership-image-inner" style="aspect-ratio:4/3"><img src="taqnar-ceo-office.webp" fetchpriority="high" alt="'+t('الدكتور المستشار عاطف بن خميس السرحاني، المدير التنفيذي','Dr. Atef bin Khamis Al Sarhani, Chief Executive Officer')+'"></div>'+
- '<figcaption><span class="image-line"></span>'+t('الدكتور المستشار عاطف بن خميس السرحاني، المدير التنفيذي','Dr. Atef bin Khamis Al Sarhani, Chief Executive Officer')+'</figcaption></figure>'+
+ '<figcaption class="leadership-caption"><strong>'+t('المدير التنفيذي','Chief Executive Officer')+'</strong><span>'+t('الدكتور المستشار / عاطف بن خميس السرحاني','Dr. Atef bin Khamis Al Sarhani')+'</span></figcaption></figure>'+
  '</div></section>';
 }
 photoGallery=function(){
