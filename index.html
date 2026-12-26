@@ -299,5 +299,54 @@ render();
  const oldRender=render;render=function(){oldRender();refresh()};refresh();
 })();
 </script>
+<script>
+(function () {
+  'use strict';
+  window.addEventListener('submit', function (event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-direct-request')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const ar = document.documentElement.lang.toLowerCase().startsWith('ar');
+    const status = form.querySelector('[data-recovery] [role=status]');
+    const show = function (message) { if (status) { status.textContent = message; status.hidden = false; } };
+    const file = form.querySelector('input[type=file]');
+    if (file && file.files[0] && file.files[0].size > 10 * 1024 * 1024) {
+      show(ar ? 'حجم المرفق يتجاوز 10 ميجابايت.' : 'The attachment exceeds 10 MB.');
+      return;
+    }
+    const data = new FormData(form);
+    const office = data.get('office') === 'amman' ? 'amman' : 'riyadh';
+    const address = office === 'amman' ? 'taqnar.tech%2Bjo@proton.me' : 'taqnar.tech@proton.me';
+    const fields = [
+      [/البريد|email/i, 'email'], [/الشركة|company|organization/i, 'company'],
+      [/الهاتف|phone/i, 'phone'], [/الدولة|country/i, 'country'],
+      [/نوع المشروع|project type/i, 'type'], [/المجال|technical field/i, 'field'],
+      [/الميزانية|budget/i, 'budget'], [/المدة|timeline/i, 'timeline'],
+      [/الموضوع|subject/i, 'subject'], [/الوصف|description|message/i, 'description'],
+      [/الاسم|name/i, 'name'], [/المكتب|office/i, 'office']
+    ];
+    form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=file]), textarea, select').forEach(function (field) {
+      if (field.name) return;
+      const label = field.closest('label');
+      const match = label && fields.find(function (entry) { return entry[0].test(label.textContent); });
+      if (match) field.name = match[1];
+    });
+    if (file) file.name = 'attachment';
+    function hidden(name, value) {
+      let input = form.querySelector('input[type=hidden][name=' + name + ']');
+      if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.append(input); }
+      input.value = value;
+    }
+    hidden('_subject', 'TAQNAR request - ' + (office === 'amman' ? 'Amman' : 'Riyadh'));
+    form.action = 'https://formsubmit.co/' + address;
+    form.method = 'POST';
+    form.enctype = 'multipart/form-data';
+    form.target = '_blank';
+    show(ar ? 'ستفتح نافذة خدمة الإرسال. يرجى إكمال أي تحقق مطلوب والتأكد من ظهور تأكيد الخدمة.' : 'The submission service will open in a new tab. Complete any verification and check its confirmation.');
+    HTMLFormElement.prototype.submit.call(form);
+  }, true);
+})();
+</script>
 </body>
 </html>
