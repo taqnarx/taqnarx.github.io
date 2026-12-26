@@ -225,5 +225,47 @@ mobileMenu.addEventListener('click',()=>mobileMenu.setAttribute('aria-expanded',
 window.addEventListener('hashchange',()=>mobileMenu.setAttribute('aria-expanded','false'));
 render();
 </script>
+<script>
+(function(){
+ const priorRender=render;
+ const inboxes={riyadh:'taqnar.tech@proton.me',amman:'taqnar.tech+jo@proton.me'};
+ const labels={name:['الاسم','Name'],company:['الشركة','Company'],email:['البريد الإلكتروني','Email'],phone:['الهاتف','Phone'],country:['الدولة','Country'],type:['نوع المشروع','Project type'],field:['المجال التقني','Technical field'],budget:['الميزانية','Budget'],timeline:['المدة','Timeline'],subject:['الموضوع','Subject'],description:['الوصف','Description']};
+ function addRecovery(){
+  document.querySelectorAll('form[data-direct-request]').forEach(form=>{
+   if(form.querySelector('[data-recovery]'))return;
+   const box=document.createElement('div');box.dataset.recovery='';box.className='wide';
+   const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.hidden=true;box.append(status);
+   const direct=document.createElement('a');direct.className='btn';direct.textContent=t('إرسال مباشر عبر البريد','Send directly by email');
+   const note=document.createElement('p');note.className='muted';note.textContent=t('عند استخدام البريد المباشر، أرفق الملف في رسالة البريد ثم أرسلها.','For direct email, attach the file in your email app before sending.');
+   direct.addEventListener('click',()=>{
+    const data=new FormData(form),office=data.get('office')==='amman'?'amman':'riyadh';
+    const lines=[];for(const [key,names] of Object.entries(labels)){const value=data.get(key);if(typeof value==='string'&&value.trim())lines.push(tr(names)+': '+value.trim());}
+    lines.unshift(t('طلب إلى تاكنار · ','TAQNAR request · ')+(office==='amman'?t('عمّان','Amman'):t('الرياض','Riyadh')));
+    direct.href='mailto:'+inboxes[office]+'?subject='+encodeURIComponent(t('طلب إلى تاكنار','TAQNAR inquiry'))+'&body='+encodeURIComponent(lines.join('\n'));
+   });
+   direct.href='mailto:'+inboxes.riyadh;box.append(direct,note);form.append(box);
+  });
+ }
+ render=function(){priorRender();addRecovery()};
+ document.addEventListener('submit',async function(event){
+  const form=event.target;if(!(form instanceof HTMLFormElement)||!form.hasAttribute('data-direct-request'))return;
+  event.preventDefault();event.stopImmediatePropagation();
+  const data=new FormData(form),office=data.get('office')==='amman'?'amman':'riyadh',status=form.querySelector('[data-recovery] [role=status]'),button=form.querySelector('button[type=submit]'),file=form.querySelector('input[type=file]')?.files[0];
+  if(!status||!button)return;
+  const show=message=>{status.textContent=message;status.hidden=false};
+  if(file&&file.size>10*1024*1024){show(t('حجم المرفق يتجاوز 10 ميجابايت.','The attachment exceeds 10 MB.'));return;}
+  if(button.disabled)return;button.disabled=true;show(t('جارٍ إرسال الطلب…','Sending your request…'));
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/'+inboxes[office].replace('+','%2B'),{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
+   const result=await response.json();
+   if(!response.ok||!['true',true].includes(result.success)||/activat|check your email|confirm.*email/i.test(String(result.message||'')))throw new Error('delivery unavailable');
+   show(t('قبلت خدمة الإرسال طلبك. شكرًا لك.','The submission service accepted your request. Thank you.'));form.reset();
+  }catch(error){show(t('تعذر تأكيد الإرسال. بياناتك ما زالت هنا. يمكنك استخدام الإرسال المباشر بالبريد أدناه وإرفاق الملف يدويًا. قد يكون الطلب وصل إذا انتهت مهلة الاتصال.','We could not confirm delivery. Your details are still here. Use direct email below and attach your file manually. A timed-out request may have been received.'));}
+  finally{clearTimeout(timer);button.disabled=false;}
+ },true);
+ addRecovery();
+})();
+</script>
 </body>
 </html>
