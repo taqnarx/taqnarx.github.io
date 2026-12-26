@@ -17,7 +17,6 @@ function leadershipOpening(){
 }
 photoGallery=function(){
  const items=[
- ['taqnar-boardroom-team-v1.jpg',t('غرفة الاجتماعات','Meeting room')],
  ['taqnar-development-team-v1.jpg',t('فريق تطوير البرمجيات','Software development team')],
  ['taqnar-workspace-v1.jpg',t('بيئة العمل التقنية','Technology workspace')]
  ];
@@ -26,14 +25,14 @@ photoGallery=function(){
 const baseVisualRender=render;
 render=function(){
  baseVisualRender();
- const root=location.hash.slice(1).split('/')[0]||'leadership';
+ const root=location.hash.slice(1).split('/')[0]||'home';
  const nav=document.getElementById('nav');
  nav.insertAdjacentHTML('afterbegin',link('leadership',root==='leadership'?'active':''));
  document.getElementById('footlinks').insertAdjacentHTML('afterbegin',link('leadership'));
  if(root==='leadership') document.getElementById('main').innerHTML=leadershipOpening();
  if(root==='about') document.querySelectorAll('#main .executive-message').forEach(e=>e.remove());
 };
-if(!location.hash) history.replaceState(null,'','#leadership');
+if(!location.hash) history.replaceState(null,'','#home');
 render();
 
 // TAQNAR request and inquiry email drafts.
