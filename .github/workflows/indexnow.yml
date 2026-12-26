@@ -1,0 +1,44 @@
+name: Notify IndexNow after deployment
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - name: Submit changed public URLs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, subprocess, urllib.request, xml.etree.ElementTree as ET
+          host = 'taqnarx.github.io'
+          base = 'https://' + host + '/'
+          key = '487c7366a717442606a7c82d67b3b089'
+          root = ET.parse('sitemap.xml').getroot()
+          urls = [e.text for e in root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and e.text.startswith(base)]
+          try:
+              changed = set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'], text=True).splitlines())
+          except subprocess.CalledProcessError:
+              changed = {'sitemap.xml'}
+          if os.environ.get('EVENT_NAME') != 'workflow_dispatch' and not ({'sitemap.xml','.github/workflows/indexnow.yml'} & changed):
+              urls = [u for u in urls if (u[len(base):] or 'index.html') in changed]
+              if {'design.js','pages.js','polish.js','taqnar-visual.js'} & changed and base not in urls:
+                  urls.append(base)
+          if urls:
+              data = json.dumps({'host':host,'key':key,'keyLocation':base+key+'.txt','urlList':urls}).encode()
+              req = urllib.request.Request('https://api.indexnow.org/indexnow',data=data,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  print('IndexNow HTTP', response.status, 'URLs:', len(urls))
+          else:
+              print('No changed indexed URLs to notify')
+          PYTHON
