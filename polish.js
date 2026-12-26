@@ -70,7 +70,7 @@
   }
   render=function(){
     beforePolish();
-    const root=(location.hash.slice(1).split('/')[0]||'leadership');
+    const root=(location.hash.slice(1).split('/')[0]||'home');
     const main=document.getElementById('main');
     metadata(root);
     if(root==='contact'){
