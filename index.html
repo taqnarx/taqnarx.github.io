@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com">
 <link rel="canonical" href="https://taqnarx.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TAQNAR | شركة تاكنار للحلول التقنية">
@@ -376,6 +376,64 @@ render();
     if (!form.reportValidity()) return;
     const link = form.querySelector('[data-recovery] a');
     if (link) link.click();
+  }, true);
+  prepare();
+  new MutationObserver(prepare).observe(document.getElementById('main') || document.body, {childList:true, subtree:true});
+  window.addEventListener('hashchange', function () { setTimeout(prepare,0); });
+})();
+</script>
+<script>
+(function () {
+  const endpoint = 'https://script.google.com/macros/s/AKfycby83SPJX50a-rXpDqPsYaX9kJ85nVYCtbCQzaJic2tHItl7zdVfoKBf3aLI1cUTdnc6Tw/exec';
+  function prepare() {
+    document.querySelectorAll('form[data-direct-request]').forEach(function (form) {
+      form.removeAttribute('data-direct-request');
+      form.dataset.taqnarGas = '1';
+      const ar = document.documentElement.lang.toLowerCase().startsWith('ar');
+      const notice = form.parentElement.querySelector('.notice');
+      if (notice) notice.textContent = ar ? 'تُرسل بياناتك ومرفقك عبر Google إلى مكتب تاكنار المختار.' : 'Your details and attachment are sent through Google to the selected TAQNAR office.';
+      const consent = form.querySelector('input[name=consent]');
+      if (consent && consent.closest('label')) consent.closest('label').replaceChildren(consent, document.createTextNode(ar ? ' أوافق على إرسال بياناتي ومرفقي إلى تاكنار عبر Google.' : ' I agree to send my details and attachment to TAQNAR through Google.'));
+      const button = form.querySelector('button[type=submit]');
+      if (button) button.textContent = ar ? 'إرسال الطلب' : 'Send request';
+      form.querySelectorAll('[data-mail-instructions]').forEach(function (n) { n.remove(); });
+    });
+  }
+  window.addEventListener('submit', async function (event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.dataset.taqnarGas !== '1') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!form.reportValidity()) return;
+    const ar = document.documentElement.lang.toLowerCase().startsWith('ar');
+    const button = form.querySelector('button[type=submit]');
+    if (button.disabled) return;
+    const file = form.querySelector('input[type=file]')?.files[0];
+    let status = form.querySelector('[data-gas-status]');
+    if (!status) { status = document.createElement('p'); status.dataset.gasStatus = ''; status.className = 'wide'; status.setAttribute('role','status'); form.append(status); }
+    if (file && file.size > 10485760) { status.textContent = ar ? 'حجم المرفق يتجاوز 10 ميجابايت.' : 'The attachment exceeds 10 MB.'; return; }
+    button.disabled = true;
+    status.textContent = ar ? 'جارٍ تجهيز الطلب وإرساله…' : 'Preparing and sending your request…';
+    try {
+      const data = new FormData(form), payload = {};
+      data.forEach(function (value, key) { if (typeof value === 'string' && !key.startsWith('_')) payload[key] = value; });
+      payload.consent = data.get('consent') === 'yes';
+      payload.kind = location.hash.startsWith('#contact') ? 'contact' : 'project';
+      if (file) {
+        const encoded = await new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result).split(',')[1]); };
+          reader.onerror = reject; reader.readAsDataURL(file);
+        });
+        payload.file = {name:file.name, data:encoded};
+      }
+      const post = document.createElement('form'); post.method = 'POST'; post.action = endpoint; post.target = '_self';
+      const value = document.createElement('textarea'); value.name = 'payload'; value.value = JSON.stringify(payload); value.hidden = true;
+      post.append(value); document.body.append(post); HTMLFormElement.prototype.submit.call(post);
+    } catch (error) {
+      status.textContent = ar ? 'تعذر تجهيز المرفق. يرجى المحاولة مجددًا أو استخدام البريد المباشر.' : 'Unable to prepare the attachment. Try again or use direct email.';
+      button.disabled = false;
+    }
   }, true);
   prepare();
   new MutationObserver(prepare).observe(document.getElementById('main') || document.body, {childList:true, subtree:true});
