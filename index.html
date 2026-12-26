@@ -96,7 +96,7 @@ render=function(){
  }
  if(root==='contact'){
   const query='Anas+bin+Malik+Road+Al+Yasmin+Riyadh+Saudi+Arabia';
-  wrap.innerHTML='<div class="crumb">'+link('home')+' / '+tr(names.contact)+'</div><h1>'+tr(names.contact)+'</h1><div class="company-layout"><article class="card company-details"><h2>'+t('مكتب الرياض','Riyadh office')+'</h2><p>'+t('الرياض، المملكة العربية السعودية','Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a target="_blank" rel="noopener" href="https://maps.google.com/maps?q='+query+'">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><iframe class="company-map" title="Riyadh map" loading="lazy" src="https://maps.google.com/maps?iwloc=near&output=embed&q='+query+'&t=m&z=15"></iframe></article><div>'+formPage(false)+'</div></div>';
+  wrap.innerHTML='<div class="crumb">'+link('home')+' / '+tr(names.contact)+'</div><h1>'+tr(names.contact)+'</h1><div class="company-layout"><article class="card company-details"><h2>'+t('مكتب الرياض','Riyadh office')+'</h2><p>'+t('الرياض، المملكة العربية السعودية','Riyadh, Saudi Arabia')+'</p><p><strong>'+t('الطابق الثالث · مكتب رقم 24','Third floor · Office 24')+'</strong></p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p><a target="_blank" rel="noopener" href="https://maps.google.com/maps?q='+query+'">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><iframe class="company-map" title="Riyadh map" loading="lazy" src="https://maps.google.com/maps?iwloc=near&output=embed&q='+query+'&t=m&z=15"></iframe></article><div>'+formPage(false)+'</div></div>';
  }
 };
 render();
@@ -110,21 +110,10 @@ render();
 </style>
 <script>
 function taqnarOfficeMap(){
- const lat=24.8181832,lon=46.6415486,z=16,n=2**z;
- const x=(lon+180)/360*n*256;
- const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n*256;
- const tx=Math.floor(x/256),ty=Math.floor(y/256);
- let tiles='';
- for(let dy=-1;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
-  const left=(tx+dx)*256-x,top=(ty+dy)*256-y;
-  tiles+='<img class="taq-map-tile" alt="" loading="lazy" style="left:calc(50% + '+left+'px);top:calc(50% + '+top+'px)" src="https://tile.openstreetmap.org/'+z+'/'+(tx+dx)+'/'+(ty+dy)+'.png">';
- }
- return '<div class="taq-map" role="img" aria-label="TAQNAR · '+t('موقع تقريبي لمكتب الرياض','Approximate Riyadh office location')+'">'+tiles+
- '<div class="taq-map-marker"><span class="taq-map-pin"><svg viewBox="0 0 24 32" width="28" height="38" aria-hidden="true"><path fill="#075cb9" stroke="#fff" stroke-width="2" d="M12 31C10 26 1 18 1 12a11 11 0 1 1 22 0c0 6-9 14-11 19Z"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg></span><strong>'+t('تاكنار · TAQNAR','TAQNAR')+'</strong></div>'+
- '<div class="taq-map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div></div>';
+ return '<iframe class="company-map" title="'+t('موقع مجمع البركة التجاري 1 على الخريطة','Al Baraka Commercial Complex 1 map')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q=RMG5%2B73J%20Al%20Baraka%20Commercial%20Complex%201%20Riyadh&output=embed"></iframe>';
 }
 function officeCards(){
- return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('طريق أنس بن مالك، حي الياسمين، الرياض، المملكة العربية السعودية','Anas bin Malik Road, Al Yasmin, Riyadh, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p dir="ltr"><a href="mailto:taqnar.tech@proton.me">taqnar.tech@proton.me</a></p><p><a href="https://www.openstreetmap.org/?mlat=24.8181832&amp;mlon=46.6415486#map=16/24.8181832/46.6415486" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p>'+taqnarOfficeMap()+'</article>'+
+ return '<div class="office-grid"><article class="card company-details"><h3>'+t('المكتب الرئيسي · الرياض','Head office · Riyadh')+'</h3><p>'+t('مجمع البركة التجاري 1، طريق أنس بن مالك، حي الياسمين، الرياض 13326، المملكة العربية السعودية','Al Baraka Commercial Complex 1, Anas bin Malik Road, Al Yasmin, Riyadh 13326, Saudi Arabia')+'</p><a href="tel:+966501274444">0501274444</a><a href="tel:+966592758126">0592758126</a><p dir="ltr"><a href="mailto:taqnar.tech@proton.me">taqnar.tech@proton.me</a></p><p><a href="https://maps.app.goo.gl/9UDK3P3djtR88FWp6?g_st=iw" target="_blank" rel="noopener">'+t('فتح الموقع على الخريطة','Open map')+' ↗</a></p><p><strong>TAQNAR · '+t('مكتب الرياض','Riyadh office')+'</strong></p>'+taqnarOfficeMap()+'</article>'+
  '<article class="card company-details"><h3>'+t('فرع عمّان','Amman branch')+'</h3><p>'+t('عمّان، المملكة الأردنية الهاشمية','Amman, Jordan')+'</p><a href="tel:+962772921328">00962772921328</a><p dir="ltr"><a href="mailto:taqnar.tech+jo@proton.me">taqnar.tech+jo@proton.me</a></p></article></div>';
 }
 const officeRender=render;
@@ -196,7 +185,7 @@ render();
  .header .links{max-height:calc(100dvh - 66px)}.page .card{min-width:0}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"شركة تاكنار للحلول التقنية","alternateName":"TAQNAR Technology Solutions","url":"https://taqnarx.github.io/","logo":"https://taqnarx.github.io/taqnar-original.png","email":"taqnar.tech@proton.me","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"شركة تاكنار للحلول التقنية","alternateName":"TAQNAR Technology Solutions","url":"https://taqnarx.github.io/","logo":"https://taqnarx.github.io/taqnar-original.png","email":"taqnar.tech@proton.me","address":{"@type":"PostalAddress","streetAddress":"Al Baraka Commercial Complex 1, Anas bin Malik Road, Al Yasmin, Third Floor, Office 24","postalCode":"13326","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
 <script>
 const finishingRender=render;
 render=function(){
