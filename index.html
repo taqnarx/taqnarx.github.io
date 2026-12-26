@@ -69,7 +69,7 @@ document.getElementById('lang').onclick=()=>{lang=1-lang;render()};document.getE
 </script>
 <script src="pages.js?v=portfolio7"></script>
 <link rel="stylesheet" href="design.css?v=team10">
-<script src="design.js?v=team12"></script>
+<script src="design.js?v=team13"></script>
 
 <style>
 .company-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin:24px 0}
@@ -164,8 +164,66 @@ render();
 </script>
 <link rel="stylesheet" href="typography.css?v=11">
 <link rel="stylesheet" href="taqnar-visual.css?v=3">
-<script src="taqnar-visual.js?v=7"></script>
+<script src="taqnar-visual.js?v=8"></script>
 <link rel="stylesheet" href="polish.css?v=1">
-<script src="polish.js?v=3"></script>
+<script src="polish.js?v=4"></script>
+
+<style>
+.card h2,.card h3,.sector-card h3,.service-card h3{color:#102f4b}
+.intro-label,.project-client,.card .muted{color:#285473}
+.card p,.muted{color:#42596e}
+.office-grid{gap:14px;margin:14px 0 20px}
+.office-grid .card{padding:16px 20px}
+.office-grid .card p{margin:6px 0;line-height:1.6}
+.office-grid .company-details a{margin:2px 5px;overflow-wrap:anywhere}
+.mobile-request{display:none}
+.header .links a:focus-visible,.form :focus-visible{outline:3px solid #087f79;outline-offset:3px}
+@media(max-width:1100px){
+ .header .links{display:none;position:absolute;inset-inline:0;top:100%;padding:12px 4%;background:#fff;max-height:calc(100dvh - 80px);overflow:auto;box-shadow:0 10px 18px #18364c20;flex-direction:column;align-items:stretch;gap:2px}
+ .header .links.open{display:flex}
+ .header .links a{padding:10px 12px;border-radius:8px}
+ .header .links .mobile-request{display:block;background:#087f79;color:#fff;font-weight:700}
+ .header .menu{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:700px){
+ .page{padding:24px 0 38px}.office-grid{grid-template-columns:1fr;gap:10px;margin:10px 0 16px}
+ .office-grid .card{padding:14px 16px}.form{grid-template-columns:minmax(0,1fr);gap:12px}
+ .field input,.field select,.field textarea{min-width:0;max-width:100%;font-size:16px}
+ .field.wide,.form .wide{grid-column:1/-1}.form button{width:100%;min-height:44px}
+ .header .links{max-height:calc(100dvh - 66px)}.page .card{min-width:0}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"شركة تاكنار للحلول التقنية","alternateName":"TAQNAR Technology Solutions","url":"https://taqnarx.github.io/","logo":"https://taqnarx.github.io/taqnar-original.png","email":"taqnar.tech@proton.me","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
+<script>
+const finishingRender=render;
+render=function(){
+ finishingRender();
+ const root=location.hash.slice(1).split('/')[0]||'home';
+ const footer=document.getElementById('footlinks');
+ if(footer)footer.querySelectorAll('a[href="#login"]').forEach(a=>a.remove());
+ const nav=document.getElementById('nav');
+ if(nav)nav.insertAdjacentHTML('beforeend',link('request','mobile-request'));
+ const descriptions={
+ home:['شركة تاكنار للحلول التقنية في الرياض، تقدم تطوير البرمجيات والمنصات الرقمية والذكاء الاصطناعي والحلول السحابية وتكامل الأنظمة.','TAQNAR Technology Solutions in Riyadh delivers software engineering, digital platforms, AI, cloud and systems integration.'],
+ about:['تعرف على شركة تاكنار للحلول التقنية ورؤيتها ومنهجيتها منذ عام 2015.','Learn about TAQNAR Technology Solutions, its vision and delivery approach since 2015.'],
+ services:['استعرض خدمات تاكنار في هندسة البرمجيات والبيانات والأمن السيبراني والحوسبة السحابية.','Explore TAQNAR services in software engineering, data, cybersecurity and cloud solutions.'],
+ sectors:['حلول تقنية تلائم احتياجات القطاعات الحكومية والتجارية والصحية والصناعية.','Technology solutions tailored to government, commercial, healthcare and industrial sectors.'],
+ projects:['نماذج من المشاريع التقنية التي نفذتها تاكنار في مجالات متنوعة.','Explore selected technology projects delivered by TAQNAR across industries.'],
+ tech:['تعرف على مجالات التقنيات المستخدمة في تطوير الحلول الرقمية لدى تاكنار.','Explore the technology capabilities supporting TAQNAR digital solutions.'],
+ contact:['تواصل مع مكتب تاكنار في الرياض أو فرع عمّان للاستفسارات والطلبات.','Contact TAQNAR in Riyadh or Amman for inquiries and project requests.'],
+ request:['أرسل طلب مشروع تقني إلى مكتب تاكنار في الرياض أو عمّان.','Submit a technology project request to the TAQNAR Riyadh or Amman office.'],
+ leadership:['كلمة المدير التنفيذي لشركة تاكنار للحلول التقنية.','A message from the Chief Executive Officer of TAQNAR Technology Solutions.']
+ };
+ const description=tr(descriptions[root]||descriptions.home);
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
+ const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=document.title;
+ const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=description;
+};
+const mobileMenu=document.getElementById('menu');
+mobileMenu.setAttribute('aria-controls','nav');mobileMenu.setAttribute('aria-expanded','false');
+mobileMenu.addEventListener('click',()=>mobileMenu.setAttribute('aria-expanded',String(document.getElementById('nav').classList.contains('open'))));
+window.addEventListener('hashchange',()=>mobileMenu.setAttribute('aria-expanded','false'));
+render();
+</script>
 </body>
 </html>
