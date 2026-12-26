@@ -267,5 +267,37 @@ render();
  addRecovery();
 })();
 </script>
+<style>
+#taqnar-wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;direction:inherit}
+#taqnar-wa [hidden]{display:none!important}#taqnar-wa button,#taqnar-wa a{font:inherit;font-weight:700;cursor:pointer}
+#taqnar-wa-toggle{display:flex;align-items:center;gap:8px;background:#087a45;color:#fff;border:0;border-radius:28px;padding:11px 16px;box-shadow:0 4px 18px #123c3655;min-height:46px}
+#taqnar-wa-toggle svg{width:23px;height:23px;flex:none}#taqnar-wa-panel{background:white;color:#14334c;border:1px solid #c8dcd6;border-radius:15px;padding:12px;box-shadow:0 6px 25px #183e3b35;min-width:205px}
+#taqnar-wa-panel strong{display:block;font-size:14px;margin:2px 5px 8px}#taqnar-wa-panel a{display:block;color:#07663a;background:#e7f6ed;padding:9px 12px;border-radius:8px;margin-top:5px;text-decoration:none}
+#taqnar-wa-panel a:hover{background:#d2eedf}#taqnar-wa :focus-visible{outline:3px solid #087a45;outline-offset:3px}
+@media(max-width:700px){#taqnar-wa{bottom:12px;inset-inline-end:12px}#taqnar-wa-toggle{padding:10px 13px}}
+@media print{#taqnar-wa{display:none}}
+</style>
+<script>
+(function(){
+ const wrap=document.createElement('aside');wrap.id='taqnar-wa';
+ const panel=document.createElement('div');panel.id='taqnar-wa-panel';panel.hidden=true;
+ const heading=document.createElement('strong');panel.append(heading);
+ const choices=[{number:'966556153500',ar:'مكتب الرياض',en:'Riyadh office'},{number:'962772921328',ar:'فرع عمّان',en:'Amman branch'}];
+ const anchors=choices.map(c=>{const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';panel.append(a);return a});
+ const toggle=document.createElement('button');toggle.id='taqnar-wa-toggle';toggle.type='button';toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
+ toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 8c.5 3.5 3.5 6.5 7 7l1-2-2.6-1.2-1.1 1a7 7 0 0 1-2.7-2.7l1-1.1L10.5 7 9 8Z"/></svg><span></span>';
+ const label=toggle.querySelector('span');
+ const open=value=>{panel.hidden=!value;toggle.setAttribute('aria-expanded',String(value))};
+ toggle.addEventListener('click',()=>open(panel.hidden));
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);toggle.focus()}});
+ wrap.append(panel,toggle);document.body.append(wrap);
+ function refresh(){
+  label.textContent=t('تواصل عبر واتساب','WhatsApp');heading.textContent=t('اختر المكتب','Choose an office');wrap.setAttribute('aria-label',t('التواصل عبر واتساب','WhatsApp contact'));
+  choices.forEach((c,i)=>{anchors[i].textContent=t(c.ar,c.en);const msg=t('مرحبًا، أود التواصل مع شركة تاكنار.','Hello, I would like to contact TAQNAR.');anchors[i].href='https://wa.me/'+c.number+'?text='+encodeURIComponent(msg)});
+ }
+ const oldRender=render;render=function(){oldRender();refresh()};refresh();
+})();
+</script>
 </body>
 </html>
