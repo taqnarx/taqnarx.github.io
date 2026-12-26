@@ -11,8 +11,8 @@ function leadershipOpening(){
  '<div class="leadership-copy"><div class="leadership-eyebrow"><span></span>'+t('تاكنار · قيادة الشركة','TAQNAR · Leadership')+'</div>'+
  '<h1>'+tr(names.leadership)+'</h1>'+message+
  '<div class="leadership-actions"><a href="#home" class="btn primary">'+t('الدخول إلى الرئيسية','Enter the homepage')+'</a></div></div>'+
- '<figure class="leadership-image"><div class="leadership-image-inner"><img src="taqnar-development-team-v1.jpg" alt="'+t('اجتماع مهني','Professional meeting')+'"></div>'+
- '<figcaption><span class="image-line"></span>'+t('فريق العمل','Workplace team')+'</figcaption></figure>'+
+ '<figure class="leadership-image"><div class="leadership-image-inner" style="aspect-ratio:4/3"><img src="taqnar-ceo-office.webp" fetchpriority="high" alt="'+t('الدكتور المستشار عاطف بن خميس السرحاني، المدير التنفيذي','Dr. Atef bin Khamis Al Sarhani, Chief Executive Officer')+'"></div>'+
+ '<figcaption><span class="image-line"></span>'+t('الدكتور المستشار عاطف بن خميس السرحاني، المدير التنفيذي','Dr. Atef bin Khamis Al Sarhani, Chief Executive Officer')+'</figcaption></figure>'+
  '</div></section>';
 }
 photoGallery=function(){
