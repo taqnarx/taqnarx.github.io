@@ -86,3 +86,7 @@ body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased
 .leadership-caption strong{font-size:17px;font-weight:700;color:#102a46;line-height:1.5}
 .leadership-caption span{font-size:15px;font-weight:500;line-height:1.65}
 @media(max-width:760px){.leadership-image-inner{outline-offset:6px}.leadership-image .leadership-caption{padding-top:13px}}
+/* Executive message signature */
+.leadership-copy .executive-sign{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:26px 0 0;padding:10px 16px 10px 0;padding-inline-start:16px;border-inline-start:3px solid #1682c4;text-align:start;width:fit-content}
+.leadership-copy .executive-sign strong{font-size:clamp(19px,1.55vw,24px);font-weight:700;line-height:1.45;color:#102a46}
+.leadership-copy .executive-sign span{font-size:clamp(16px,1.3vw,20px);font-weight:600;line-height:1.65;color:#304a61}
