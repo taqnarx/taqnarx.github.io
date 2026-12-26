@@ -52,7 +52,7 @@
       ['cloud-infrastructure.jpg','البنية التحتية ومراكز البيانات','Infrastructure and data centers','https://www.pexels.com/photo/4508751/']
     ];
     return '<section class="section"><div class="wrap"><div class="section-head"><div><div class="intro-label">'+t('مجالات العمل','Technical practice')+'</div><h2>'+t('من البرمجيات إلى البنية التحتية','From software to infrastructure')+'</h2></div></div><div class="tech-editorial">'+photos.map(p=>
-      '<figure><img loading="lazy" decoding="async" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption>'+t(p[1],p[2])+'<a href="'+p[3]+'" target="_blank" rel="noopener noreferrer">Pexels</a></figcaption></figure>').join('')+'</div></div></section>';
+      '<figure><img loading="lazy" decoding="async" src="'+p[0]+'" alt="'+t(p[1],p[2])+'"><figcaption>'+t(p[1],p[2])+'</figcaption></figure>').join('')+'</div></div></section>';
   }
   const beforePolish=render;
   function metadata(root){
