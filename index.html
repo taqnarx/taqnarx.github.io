@@ -348,5 +348,39 @@ render();
   }, true);
 })();
 </script>
+<script>
+(function () {
+  function prepare() {
+    document.querySelectorAll('form[data-direct-request]').forEach(function (form) {
+      const button = form.querySelector('button[type=submit]');
+      if (!button || form.querySelector('[data-mail-instructions]')) return;
+      const ar = document.documentElement.lang.toLowerCase().startsWith('ar');
+      button.textContent = ar ? 'إكمال الإرسال عبر البريد' : 'Continue by email';
+      const notice = form.parentElement.querySelector('.notice');
+      if (notice) notice.textContent = ar ? 'يُجهّز النموذج رسالة بريد إلى مكتب تاكنار المختار.' : 'This form prepares an email to the selected TAQNAR office.';
+      const consent = form.querySelector('input[name=consent]');
+      if (consent && consent.closest('label')) consent.closest('label').replaceChildren(consent, document.createTextNode(ar ? ' أوافق على إرسال بياناتي إلى تاكنار عبر بريدي الإلكتروني.' : ' I agree to send my details to TAQNAR by email.'));
+      const note = document.createElement('p');
+      note.dataset.mailInstructions = '';
+      note.className = 'wide muted';
+      note.textContent = ar ? 'سيفتح تطبيق البريد ببيانات الطلب. أرفق الملف في رسالة البريد ثم اضغط إرسال.' : 'Your email app will open with the request details. Attach the file to the email and send it.';
+      button.before(note);
+    });
+  }
+  window.addEventListener('click', function (event) {
+    const button = event.target.closest && event.target.closest('button[type=submit]');
+    const form = button && button.form;
+    if (!form || !form.hasAttribute('data-direct-request')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!form.reportValidity()) return;
+    const link = form.querySelector('[data-recovery] a');
+    if (link) link.click();
+  }, true);
+  prepare();
+  new MutationObserver(prepare).observe(document.getElementById('main') || document.body, {childList:true, subtree:true});
+  window.addEventListener('hashchange', function () { setTimeout(prepare,0); });
+})();
+</script>
 </body>
 </html>
